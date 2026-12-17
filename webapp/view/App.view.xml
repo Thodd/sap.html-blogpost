@@ -1,0 +1,614 @@
+<mvc:View
+	controllerName="ui5.html.sample.controller.App"
+	xmlns:core="sap.ui.core"
+	xmlns="sap.html"
+	xmlns:m="sap.m"
+	xmlns:u="sap.ui.unified"
+	xmlns:ui5="@ui5/webcomponents"
+	xmlns:mvc="sap.ui.core.mvc"
+	displayBlock="true"
+	height="100%"
+	core:require="{
+		iconAI: '@ui5/webcomponents-icons/dist/ai',
+		iconDecline: '@ui5/webcomponents-icons/dist/decline'
+	}">
+
+	<!-- The whole page is native HTML. "class" maps to UI5 style classes,
+	     so everything is styled from webapp/css/style.css. -->
+	<div class="deck">
+
+		<!-- fixed chrome -->
+		<div class="brand">
+			<img class="brand__logo" src="css/logo.svg" alt=""/>
+			<span>sap<span class="brand__dot">.</span>html</span>
+		</div>
+		<div class="rail">
+			<div class="rail__dot rail__dot--active"/>
+			<div class="rail__dot"/>
+			<div class="rail__dot"/>
+			<div class="rail__dot"/>
+			<div class="rail__dot"/>
+			<div class="rail__dot"/>
+			<div class="rail__dot"/>
+			<div class="rail__dot"/>
+			<div class="rail__dot"/>
+			<div class="rail__dot"/>
+			<div class="rail__dot"/>
+			<div class="rail__dot"/>
+			<div class="rail__dot"/>
+			<div class="rail__dot"/>
+		</div>
+
+		<!-- ===== Slide 1: cover / title ===== -->
+		<section class="slide cover">
+			<div class="cover__content">
+				<img class="cover__logo" src="css/logo.svg" alt="OpenUI5 logo"/>
+				<span class="eyebrow">Thorsten Hochreuter &amp; Peter Müssig</span>
+				<h1 class="cover__title">UI5ers live #63</h1>
+				<p class="cover__date">November 12, 2026</p>
+				<div class="hero__hint">
+					<div class="hero__mouse"/>
+					scroll to explore
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== Slide 2: hero (flex centering) ===== -->
+		<section class="slide hero">
+			<div class="hero__content">
+				<h1 class="hero__title">Native HTML Support<br/>in OpenUI5</h1>
+				<p class="hero__lead">
+					Real HTML tags written straight into the view, laid out with CSS,
+					rendered as first-class citizens of UI5.
+				</p>
+				<div class="hero__hint">
+					<div class="hero__mouse"/>
+					scroll to explore
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== Slide 3: agenda ===== -->
+		<section class="slide">
+			<div class="slide__inner">
+				<header class="slide__head">
+					<span class="slide__kicker">Agenda</span>
+					<h2 class="slide__title">What we'll cover</h2>
+				</header>
+				<div class="agenda">
+					<div class="agenda__item" data-target="intro">
+						<span class="agenda__num">01</span>
+						<span class="agenda__text">The sap.html library</span>
+						<span class="agenda__arrow">→</span>
+					</div>
+					<div class="agenda__item" data-target="layouts">
+						<span class="agenda__num">02</span>
+						<span class="agenda__text">Native HTML layouts</span>
+						<span class="agenda__arrow">→</span>
+					</div>
+					<div class="agenda__item" data-target="controls">
+						<span class="agenda__num">03</span>
+						<span class="agenda__text">HTML + UI5 controls</span>
+						<span class="agenda__arrow">→</span>
+					</div>
+					<div class="agenda__item" data-target="webcomponents">
+						<span class="agenda__num">04</span>
+						<span class="agenda__text">UI5 Web Components</span>
+						<span class="agenda__arrow">→</span>
+					</div>
+					<div class="agenda__item" data-target="databinding">
+						<span class="agenda__num">05</span>
+						<span class="agenda__text">Data binding</span>
+						<span class="agenda__arrow">→</span>
+					</div>
+					<div class="agenda__item" data-target="comparison">
+						<span class="agenda__num">06</span>
+						<span class="agenda__text">Native HTML vs. sap.html</span>
+						<span class="agenda__arrow">→</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== Slide 4: sap.html is new (release callout) ===== -->
+		<section class="slide hero" data-anchor="intro">
+			<div class="hero__content">
+				<span class="eyebrow">Brand new 🔥</span>
+				<h1 class="hero__title">sap.html</h1>
+				<p class="hero__lead">
+					Write native HTML inside XMLViews while staying in the UI5 programming model.
+				</p>
+				<div class="release">
+					<span class="release__label">Shipped in</span>
+					<span class="release__ver">OpenUI5 1.154</span>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== Slide 2: flexbox ===== -->
+		<section class="slide" data-anchor="layouts">
+			<div class="slide__inner">
+				<header class="slide__head">
+					<span class="slide__kicker">01 — Layout</span>
+					<h2 class="slide__title">Native Flexbox</h2>
+					<p class="slide__lead">
+						A plain <code>div</code> with <code>display:flex</code>, <code>gap</code>
+						and <code>flex-grow</code>.<br />No layout control required.
+					</p>
+				</header>
+				<div class="flexrow">
+					<div class="tile tile--teal">
+						<span class="tile__num">1</span>
+						<span class="tile__label">flex: 1</span>
+					</div>
+					<div class="tile tile--violet tile--wide">
+						<span class="tile__num">2</span>
+						<span class="tile__label">flex: 2</span>
+					</div>
+					<div class="tile tile--amber">
+						<span class="tile__num">3</span>
+						<span class="tile__label">flex: 1</span>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== Slide 3: CSS grid (bento) ===== -->
+		<section class="slide">
+			<div class="slide__inner">
+				<header class="slide__head">
+					<span class="slide__kicker">02 — Layout</span>
+					<h2 class="slide__title">Bento Grids</h2>
+					<p class="slide__lead">
+						CSS Grids with <code>grid-template-areas</code> and spanning cells,
+						built entirely from nested <code>div</code> elements.
+					</p>
+				</header>
+				<div class="bento">
+					<div class="bento__cell bento__cell--a">
+						<span class="bento__tag">display: grid</span>
+						<h3>Compose freely</h3>
+						<p>One big hero cell spanning two rows and two columns.</p>
+					</div>
+					<div class="bento__cell bento__cell--b">
+						<h3>Nestable</h3>
+						<p>Each cell is just a div.</p>
+					</div>
+					<div class="bento__cell bento__cell--c">
+						<h3>Responsive</h3>
+						<p>Reflows on mobile.</p>
+					</div>
+					<div class="bento__cell bento__cell--d">
+						<h3>Themeable</h3>
+						<p>Styled via your CSS.</p>
+					</div>
+					<div class="bento__cell bento__cell--e">
+						<span class="bento__tag">accent</span>
+						<h3>Gradients</h3>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== Slide 4: deep nesting / composition ===== -->
+		<section class="slide">
+			<div class="slide__inner">
+				<header class="slide__head">
+					<span class="slide__kicker">03 — Composition</span>
+					<h2 class="slide__title">Deep nesting</h2>
+					<p class="slide__lead">
+						A custom card built with <code>div</code>s inside <code>div</code>s.<br/>
+						Avatars, chips and stats writen by hand.
+					</p>
+				</header>
+				<div class="profile glass">
+					<div class="profile__top">
+						<div class="avatar">TH</div>
+						<div class="profile__id">
+							<span class="profile__name">Thorsten Hochreuter</span>
+							<span class="profile__role">UI5 Core Engineer</span>
+						</div>
+						<span class="badge">online</span>
+					</div>
+					<p class="profile__bio">
+						Build cool layouts with nothing but native HTML elements and a
+						handful of style classes. No layout controls were harmed 😉
+					</p>
+					<div class="chips">
+						<span class="chip">HTML</span>
+						<span class="chip">Flexbox</span>
+						<span class="chip">Grid</span>
+						<span class="chip">UI5</span>
+					</div>
+					<div class="profile__foot">
+						<div class="stat">
+							<span class="stat__num">128</span>
+							<span class="stat__label">commits</span>
+						</div>
+						<div class="stat">
+							<span class="stat__num">47</span>
+							<span class="stat__label">reviews</span>
+						</div>
+						<div class="stat">
+							<span class="stat__num">12</span>
+							<span class="stat__label">projects</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== Slide 5: HTML + UI5 controls mixed ===== -->
+		<section class="slide" data-anchor="controls">
+			<div class="slide__inner">
+				<header class="slide__head">
+					<span class="slide__kicker">04 — Mix</span>
+					<h2 class="slide__title">HTML + UI5 controls</h2>
+					<p class="slide__lead">
+						Drop classic controls (<code>sap.m</code>, ...) straight into the HTML tree. The button below is wired to the controller.
+					</p>
+				</header>
+				<div class="mixcard glass">
+					<div class="mixcard__row">
+						<m:Button
+							id="helloButton"
+							text=" Say Hello"
+							icon="sap-icon://action"
+							type="Attention"
+							press=".onPress"/>
+						<m:ObjectStatus text="Active" state="Success" inverted="true"/>
+						<m:ObjectStatus text="42 open" state="Warning" inverted="true"/>
+						<m:Avatar initials="UI" displaySize="S" backgroundColor="Accent6"/>
+					</div>
+					<div class="mixcard__cal">
+						<p class="slide__lead"><code>↓ sap.ui.unified.Calendar ↓</code></p>
+						<u:Calendar/>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== Slide (interop): UI5 Web Components inline ===== -->
+		<section class="slide" data-anchor="webcomponents">
+			<div class="slide__inner slide__inner--wide">
+				<header class="slide__head">
+					<span class="slide__kicker">Interop</span>
+					<h2 class="slide__title">UI5 Web Components, inline</h2>
+					<p class="slide__lead">
+						Pull a web component straight from its npm package into the view —
+						the <code>ui5-tooling-modules</code> middleware wires it up. You write
+						the class name (<code>Button</code>), not the <code>ui5-button</code> tag.
+					</p>
+				</header>
+				<div class="demo-split">
+					<div class="wc-demo glass">
+						<ui5:Button design="Emphasized" text="Web Component Button" icon="sap-icon://ai" click=".onPress"></ui5:Button>
+						<ui5:MultiComboBox placeholder="Type your value">
+							<ui5:MultiComboBoxItem text="Albania"></ui5:MultiComboBoxItem>
+							<ui5:MultiComboBoxItem text="Argentina"></ui5:MultiComboBoxItem>
+							<ui5:MultiComboBoxItem text="Bulgaria"></ui5:MultiComboBoxItem>
+							<ui5:MultiComboBoxItem text="Denmark"></ui5:MultiComboBoxItem>
+							<ui5:MultiComboBoxItem text="England"></ui5:MultiComboBoxItem>
+							<ui5:MultiComboBoxItem text="Germany"></ui5:MultiComboBoxItem>
+							<ui5:MultiComboBoxItem text="Philippines"></ui5:MultiComboBoxItem>
+							<ui5:MultiComboBoxItem text="Portugal"></ui5:MultiComboBoxItem>
+							<ui5:MultiComboBoxItem text="The United Kingdom of Great Britain and Northern Ireland"></ui5:MultiComboBoxItem>
+						</ui5:MultiComboBox>
+					</div>
+					<div class="codepanel glass">
+						<div class="codepanel__bar">
+							<span class="codepanel__dot"/>
+							<span class="codepanel__dot"/>
+							<span class="codepanel__dot"/>
+							<span class="codepanel__file">App.view.xml</span>
+						</div>
+						<pre class="codeblock">&lt;mvc:View xmlns="<span style="color: var(--magenta)">sap.html</span>" xmlns:ui5="<span style="color: var(--magenta)">@ui5/webcomponents</span>"&gt;
+
+  &lt;div&gt;
+    &lt;<span style="color: var(--orange)">ui5:Button</span><span class="space" />click=".onPress" /&gt;
+    &lt;<span style="color: var(--orange)">ui5:MultiComboBox</span>&gt;
+      &lt;<span style="color: var(--sky)">ui5:MultiComboBoxItem</span><span class="space" />text="England" /&gt;
+      &lt;<span style="color: var(--sky)">ui5:MultiComboBoxItem</span><span class="space" />text="Germany" /&gt;
+      …
+    &lt;/<span style="color: var(--orange)">ui5:MultiComboBox</span>&gt;
+  &lt;/div&gt;
+
+&lt;/mvc:View&gt;</pre>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- =================================================================
+		     ACT 2 — DATA BINDING (one-way "model to view")
+		     ================================================================= -->
+
+		<!-- ===== Slide 6: inline text binding ===== -->
+		<section class="slide" data-anchor="databinding">
+			<div class="slide__inner slide__inner--wide">
+				<header class="slide__head">
+					<span class="slide__kicker">05 — Data binding · inline text</span>
+					<h2 class="slide__title">Text straight from the model</h2>
+					<p class="slide__lead">
+						Bindings live <code>between</code> the HTML tags mixed with markup,
+						expression binding and formatters. Hit shuffle and watch it change.
+					</p>
+				</header>
+				<div class="demo-split">
+					<div class="profile glass">
+						<div class="profile__top">
+							<div class="avatar">{/user/initials}</div>
+							<div class="profile__id">
+								<span class="profile__name">{/user/name}</span>
+								<span class="profile__role">{/user/role}</span>
+							</div>
+							<span class="badge">online</span>
+						</div>
+						<p class="bound__msg">
+							You have <strong>{/user/unread}</strong> of <strong>{/user/total}</strong> unread messages.
+						</p>
+						<div class="profile__foot">
+							<div class="stat">
+								<span class="stat__num">{ path: '/stats/lines', formatter: '.formatK' }</span>
+								<span class="stat__label">lines</span>
+							</div>
+							<div class="stat">
+								<span class="stat__num">{/stats/commits}</span>
+								<span class="stat__label">commits</span>
+							</div>
+							<div class="stat">
+								<span class="stat__num">{/stats/reviews}</span>
+								<span class="stat__label">reviews</span>
+							</div>
+							<m:Button
+								class="bound__shuffle"
+								text=" Shuffle data"
+								icon="sap-icon://synchronize"
+								type="Emphasized"
+								press=".onShuffle"/>
+						</div>
+					</div>
+					<div class="codepanel glass">
+							<div class="codepanel__bar">
+								<span class="codepanel__dot"/>
+								<span class="codepanel__dot"/>
+								<span class="codepanel__dot"/>
+								<span class="codepanel__file">App.view.xml</span>
+							</div>
+						<!-- ok this is a lot... but we need to escape all the binding-characters in order to prevent data-binding 😉 -->
+						<pre class="codeblock">&lt;mvc:View xmlns="<span style="color: var(--magenta)">sap.html</span>"&gt;
+  &lt;div class="profile"&gt;
+    &lt;div class="avatar"&gt;<span style="color: var(--orange)">\{/user/initials\}</span>&lt;/div&gt;
+    &lt;span&gt;<span style="color: var(--orange)">\{/user/name\}</span>&lt;/span&gt;
+
+    &lt;p&gt;You have
+      &lt;strong&gt;<span style="color: var(--orange)">\{/user/unread\}</span>&lt;/strong&gt; of
+      &lt;strong&gt;<span style="color: var(--orange)">\{/user/total\}</span>&lt;/strong&gt; unread.&lt;/p&gt;
+
+    &lt;span&gt;<span style="color: var(--orange)">\{ path: '/stats/lines',
+          formatter: '.formatK' \}</span>&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/mvc:View&gt;</pre>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== Slide 7: children aggregation binding ===== -->
+		<section class="slide">
+			<div class="slide__inner slide__inner--wide">
+				<header class="slide__head">
+					<span class="slide__kicker">06 — Data binding · children</span>
+					<h2 class="slide__title">Layout generated from data</h2>
+					<p class="slide__lead">
+						Bind the default <code>children</code> aggregation to an array and UI5
+						clones the HTML template once per item including the bound <code>href</code> (validated viaURLListValidator).
+					</p>
+				</header>
+				<div class="demo-split">
+				<div class="gallery" children="{/features}">
+					<div class="fcard glass">
+						<span class="fcard__icon">{icon}</span>
+						<h3 class="fcard__title">{title}</h3>
+						<p class="fcard__text">{text}</p>
+						<a class="fcard__link" href="{url}" target="_blank">Learn more ↗</a>
+					</div>
+				</div>
+					<div class="codepanel glass">
+						<div class="codepanel__bar">
+							<span class="codepanel__dot"/>
+							<span class="codepanel__dot"/>
+							<span class="codepanel__dot"/>
+							<span class="codepanel__file">App.view.xml</span>
+						</div>
+						<pre class="codeblock">&lt;div<span class="space" /><span style="color: var(--magenta);">children</span>="<span style="color: var(--sky)">\{/features\}</span>"&gt;
+
+  &lt;!-- cloned once per item --&gt;
+  &lt;div class="fcard"&gt;
+    &lt;span&gt;<span style="color: var(--orange)">\{icon\}</span>&lt;/span&gt;
+    &lt;h3&gt;<span style="color: var(--orange)">\{title\}</span>&lt;/h3&gt;
+    &lt;a href="<span style="color: var(--orange)">\{url\}</span>"&gt;Learn more ↗&lt;/a&gt;
+  &lt;/div&gt;
+
+&lt;/div&gt;</pre>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== Slide 8: a tiny bound to-do app (children + UI5 input/events) ===== -->
+		<section class="slide">
+			<div class="slide__inner slide__inner--wide">
+				<header class="slide__head">
+					<span class="slide__kicker">07 — Data binding · a tiny app within an app</span>
+					<h2 class="slide__title">A bound TO-DO list</h2>
+					<p class="slide__lead">
+						A <code>sap.m.Input</code> writes to the model on Enter; the native HTML
+						list re-renders through the <code>children</code> binding. Each row's
+						delete button mutates the same array.
+					</p>
+				</header>
+				<div class="demo-split">
+				<div class="todo glass">
+					<m:Input
+						width="100%"
+						placeholder="Add a task, then press Enter"
+						submit=".onAddTodo"/>
+					<div class="todo__list" children="{/todos}">
+						<div class="todo__item">
+							<span class="todo__dot"/>
+							<span class="todo__text">{text}</span>
+							<ui5:Button
+								class="todo__del"
+								icon="sap-icon://decline"
+								design="Negative"
+								tooltip="Delete"
+								click=".onDeleteTodo"/>
+						</div>
+					</div>
+				</div>
+					<div class="codepanel glass">
+						<div class="codepanel__bar">
+							<span class="codepanel__dot"/>
+							<span class="codepanel__dot"/>
+							<span class="codepanel__dot"/>
+							<span class="codepanel__file">App.view.xml</span>
+						</div>
+						<pre class="codeblock">&lt;m:Input submit=".onAddTodo"/&gt;
+
+&lt;div<span class="space" /><span style="color: var(--magenta);">children</span>="<span style="color: var(--orange)">\{/todos\}</span>"&gt;
+  &lt;!-- cloned per item --&gt;
+  &lt;div class="todo__item"&gt;
+    &lt;span&gt;<span style="color: var(--orange)">\{text\}</span>&lt;/span&gt;
+    &lt;ui5:Button click="<span style="color: var(--sky)">.onDeleteTodo</span>"/&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== Slide 10: native HTML vs. sap.html reference table ===== -->
+		<section class="slide slide--table" data-anchor="comparison">
+			<div class="slide__inner slide__inner--wide">
+				<header class="slide__head">
+					<span class="slide__kicker">08 — Reference</span>
+					<h2 class="slide__title">Native HTML vs. sap.html</h2>
+					<p class="slide__lead">
+						Where the library intentionally deviates from the browser (mostly for
+						security) or to integrate with UI5's rendering and model layer.
+					</p>
+				</header>
+				<div class="difftable-wrap glass">
+					<table class="difftable">
+						<thead>
+							<tr>
+								<th>Topic</th>
+								<th>Native HTML</th>
+								<th>sap.html behavior</th>
+								<th>Why we deviate</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>Unsafe / structural tags (script, style, iframe, object, embed, link, meta, audio, video, …)</td>
+								<td>Available</td>
+								<td>Not provided</td>
+								<td>Classic script / style / resource-loading injection vectors</td>
+							</tr>
+							<tr>
+								<td>Inline event handlers (onclick, onerror, …)</td>
+								<td>Attributes containing script</td>
+								<td>Exposed as UI5 events, never rendered as attributes</td>
+								<td>Prevents inline-script injection, integrates with UI5 events</td>
+							</tr>
+							<tr>
+								<td>URL attributes (href, src, action, …)</td>
+								<td>Any string</td>
+								<td>Typed URI, validated via URLListValidator; unsafe schemes dropped</td>
+								<td>Blocks javascript: / data: XSS</td>
+							</tr>
+							<tr>
+								<td>Allowed URL schemes</td>
+								<td>Any (mailto:, tel:, …)</td>
+								<td>Specific URLs and schemes must be allow-listed</td>
+								<td>Follows the UI5 URL allowlist; opt in via URLListValidator.add()</td>
+							</tr>
+							<tr>
+								<td>rel on &lt;a&gt; / &lt;area&gt; with target opening a new context</td>
+								<td>Author-controlled</td>
+								<td>noopener is merged into rel automatically</td>
+								<td>Prevents reverse tabnabbing (existing tokens preserved)</td>
+							</tr>
+							<tr>
+								<td>class attribute</td>
+								<td>HTML attribute</td>
+								<td>Maps to UI5 custom style classes (addStyleClass)</td>
+								<td>Integrates with UI5's style-class management</td>
+							</tr>
+							<tr>
+								<td>data-* attributes</td>
+								<td>HTML attributes</td>
+								<td>Become UI5 CustomData (rendered to the DOM)</td>
+								<td>Integrates with the custom-data model (data-sap-ui- is reserved)</td>
+							</tr>
+							<tr>
+								<td>contenteditable attribute</td>
+								<td>Global attribute on any element</td>
+								<td>Not provided</td>
+								<td>Freeform DOM editing can't be reconciled with the control tree</td>
+							</tr>
+							<tr>
+								<td>Enum-like attributes (input type, a target, …)</td>
+								<td>Native string values</td>
+								<td>Native values used (e.g. type="datetime-local")</td>
+								<td>Harmonizes with native HTML authoring</td>
+							</tr>
+							<tr>
+								<td>Void elements (&lt;br&gt;, &lt;img&gt;, &lt;input&gt;, …)</td>
+								<td>Cannot have content</td>
+								<td>Text / child content is rejected (error in XML view)</td>
+								<td>Matches HTML void-element semantics</td>
+							</tr>
+							<tr>
+								<td>Inline text &amp; mixed content</td>
+								<td>Text nodes</td>
+								<td>Preserved in the control tree; allows full data binding</td>
+								<td>Mixed HTML / UI5 / text allowed (declarative XML only)</td>
+							</tr>
+							<tr>
+								<td>Child controls</td>
+								<td>DOM children</td>
+								<td>Every element has a default children aggregation</td>
+								<td>HTML, web components and UI5 controls compose freely</td>
+							</tr>
+							<tr>
+								<td>Element id</td>
+								<td>id attribute</td>
+								<td>The UI5 control ID is rendered as the DOM id</td>
+								<td>Consistency with UI5 ID handling</td>
+							</tr>
+							<tr>
+								<td>Theming / CSS</td>
+								<td>Styled via style classes</td>
+								<td>Ships no styles of its own</td>
+								<td>Wrappers are intentionally unstyled; style them via your CSS</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== Slide 11: thank you / hand-over ===== -->
+		<section class="slide cover">
+			<div class="cover__content">
+				<img class="cover__logo" src="css/logo.svg" alt="OpenUI5 logo"/>
+				<span class="eyebrow">That's a wrap</span>
+				<h1 class="cover__title">Thank you!</h1>
+				<p class="cover__subtitle">Handing over to Peter 👋</p>
+			</div>
+		</section>
+
+	</div>
+</mvc:View>

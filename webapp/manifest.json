@@ -1,0 +1,35 @@
+{
+	"_version": "1.65.0",
+	"sap.app": {
+		"id": "ui5.html.sample",
+		"type": "application",
+		"title": "UI5 HTML Sample",
+		"applicationVersion": {
+			"version": "0.0.1"
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"dependencies": {
+			"minUI5Version": "1.120.0",
+			"libs": {
+				"sap.m": {},
+				"sap.ui.core": {},
+				"sap.html": {},
+				"sap.ui.unified": {}
+			}
+		},
+		"rootView": {
+			"viewName": "ui5.html.sample.view.App",
+			"type": "XML",
+			"id": "app"
+		}
+	}
+}
