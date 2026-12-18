@@ -1,0 +1,2 @@
+sap.ui.define(["sap/ui/core/UIComponent"],e=>{"use strict";return e.extend("ui5.html.sample.Component",{metadata:{interfaces:["sap.ui.core.IAsyncContentCreation"],manifest:"json"}})});
+//# sourceMappingURL=Component.js.map
