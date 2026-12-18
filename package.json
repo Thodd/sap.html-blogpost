@@ -7,7 +7,7 @@
 	"scripts": {
 		"start": "ui5 serve --open index.html",
 		"build": "ui5 build --clean-dest",
-		"deploy": "npm run build && gh-pages -d dist --nojekyll -m \"Deploy to GitHub Pages\""
+		"deploy": "npm run build && GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=push.gpgsign GIT_CONFIG_VALUE_0=false gh-pages -d dist --nojekyll -m \"Deploy to GitHub Pages\""
 	},
 	"devDependencies": {
 		"@ui5/cli": "^4.0.0",
