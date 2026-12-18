@@ -1,17 +1,11 @@
 <mvc:View
 	controllerName="ui5.html.sample.controller.App"
-	xmlns:core="sap.ui.core"
 	xmlns="sap.html"
 	xmlns:m="sap.m"
 	xmlns:u="sap.ui.unified"
-	xmlns:ui5="@ui5/webcomponents"
 	xmlns:mvc="sap.ui.core.mvc"
 	displayBlock="true"
-	height="100%"
-	core:require="{
-		iconAI: '@ui5/webcomponents-icons/dist/ai',
-		iconDecline: '@ui5/webcomponents-icons/dist/decline'
-	}">
+	height="100%">
 
 	<!-- The whole page is native HTML. "class" maps to UI5 style classes,
 	     so everything is styled from webapp/css/style.css. -->
@@ -24,7 +18,6 @@
 		</div>
 		<div class="rail">
 			<div class="rail__dot rail__dot--active"/>
-			<div class="rail__dot"/>
 			<div class="rail__dot"/>
 			<div class="rail__dot"/>
 			<div class="rail__dot"/>
@@ -91,18 +84,13 @@
 						<span class="agenda__text">HTML + UI5 controls</span>
 						<span class="agenda__arrow">→</span>
 					</div>
-					<div class="agenda__item" data-target="webcomponents">
-						<span class="agenda__num">04</span>
-						<span class="agenda__text">UI5 Web Components</span>
-						<span class="agenda__arrow">→</span>
-					</div>
 					<div class="agenda__item" data-target="databinding">
-						<span class="agenda__num">05</span>
+						<span class="agenda__num">04</span>
 						<span class="agenda__text">Data binding</span>
 						<span class="agenda__arrow">→</span>
 					</div>
 					<div class="agenda__item" data-target="comparison">
-						<span class="agenda__num">06</span>
+						<span class="agenda__num">05</span>
 						<span class="agenda__text">Native HTML vs. sap.html</span>
 						<span class="agenda__arrow">→</span>
 					</div>
@@ -268,57 +256,6 @@
 			</div>
 		</section>
 
-		<!-- ===== Slide (interop): UI5 Web Components inline ===== -->
-		<section class="slide" data-anchor="webcomponents">
-			<div class="slide__inner slide__inner--wide">
-				<header class="slide__head">
-					<span class="slide__kicker">Interop</span>
-					<h2 class="slide__title">UI5 Web Components, inline</h2>
-					<p class="slide__lead">
-						Pull a web component straight from its npm package into the view —
-						the <code>ui5-tooling-modules</code> middleware wires it up. You write
-						the class name (<code>Button</code>), not the <code>ui5-button</code> tag.
-					</p>
-				</header>
-				<div class="demo-split">
-					<div class="wc-demo glass">
-						<ui5:Button design="Emphasized" text="Web Component Button" icon="sap-icon://ai" click=".onPress"></ui5:Button>
-						<ui5:MultiComboBox placeholder="Type your value">
-							<ui5:MultiComboBoxItem text="Albania"></ui5:MultiComboBoxItem>
-							<ui5:MultiComboBoxItem text="Argentina"></ui5:MultiComboBoxItem>
-							<ui5:MultiComboBoxItem text="Bulgaria"></ui5:MultiComboBoxItem>
-							<ui5:MultiComboBoxItem text="Denmark"></ui5:MultiComboBoxItem>
-							<ui5:MultiComboBoxItem text="England"></ui5:MultiComboBoxItem>
-							<ui5:MultiComboBoxItem text="Germany"></ui5:MultiComboBoxItem>
-							<ui5:MultiComboBoxItem text="Philippines"></ui5:MultiComboBoxItem>
-							<ui5:MultiComboBoxItem text="Portugal"></ui5:MultiComboBoxItem>
-							<ui5:MultiComboBoxItem text="The United Kingdom of Great Britain and Northern Ireland"></ui5:MultiComboBoxItem>
-						</ui5:MultiComboBox>
-					</div>
-					<div class="codepanel glass">
-						<div class="codepanel__bar">
-							<span class="codepanel__dot"/>
-							<span class="codepanel__dot"/>
-							<span class="codepanel__dot"/>
-							<span class="codepanel__file">App.view.xml</span>
-						</div>
-						<pre class="codeblock">&lt;mvc:View xmlns="<span style="color: var(--magenta)">sap.html</span>" xmlns:ui5="<span style="color: var(--magenta)">@ui5/webcomponents</span>"&gt;
-
-  &lt;div&gt;
-    &lt;<span style="color: var(--orange)">ui5:Button</span><span class="space" />click=".onPress" /&gt;
-    &lt;<span style="color: var(--orange)">ui5:MultiComboBox</span>&gt;
-      &lt;<span style="color: var(--sky)">ui5:MultiComboBoxItem</span><span class="space" />text="England" /&gt;
-      &lt;<span style="color: var(--sky)">ui5:MultiComboBoxItem</span><span class="space" />text="Germany" /&gt;
-      …
-    &lt;/<span style="color: var(--orange)">ui5:MultiComboBox</span>&gt;
-  &lt;/div&gt;
-
-&lt;/mvc:View&gt;</pre>
-					</div>
-				</div>
-			</div>
-		</section>
-
 		<!-- =================================================================
 		     ACT 2 — DATA BINDING (one-way "model to view")
 		     ================================================================= -->
@@ -458,12 +395,12 @@
 						<div class="todo__item">
 							<span class="todo__dot"/>
 							<span class="todo__text">{text}</span>
-							<ui5:Button
+							<m:Button
 								class="todo__del"
 								icon="sap-icon://decline"
-								design="Negative"
+								type="Reject"
 								tooltip="Delete"
-								click=".onDeleteTodo"/>
+								press=".onDeleteTodo"/>
 						</div>
 					</div>
 				</div>
@@ -480,7 +417,7 @@
   &lt;!-- cloned per item --&gt;
   &lt;div class="todo__item"&gt;
     &lt;span&gt;<span style="color: var(--orange)">\{text\}</span>&lt;/span&gt;
-    &lt;ui5:Button click="<span style="color: var(--sky)">.onDeleteTodo</span>"/&gt;
+    &lt;m:Button press="<span style="color: var(--sky)">.onDeleteTodo</span>"/&gt;
   &lt;/div&gt;
 &lt;/div&gt;</pre>
 					</div>
