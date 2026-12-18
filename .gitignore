@@ -158,3 +158,6 @@ vite.config.ts.timestamp-*
 
 # ui5 tooling modules cache
 .ui5-tooling-modules
+
+# macOS folder metadata
+.DS_Store
